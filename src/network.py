@@ -94,7 +94,7 @@ class TwoLayerNet:
         for layer in self.layers:
             # BatchNorm과 Dropout만 train 인자를 받습니다. Affine과 ReLU는 받지 않습니다.
             if getattr(layer, "train_mode_layer", False):
-                out = layer.forward(out, train=train)
+                out = layer.forward(out, train = train)
             else:
                 out = layer.forward(out)
         return out

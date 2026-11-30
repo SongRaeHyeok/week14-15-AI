@@ -12,6 +12,14 @@ Softmax와 Cross Entropy를 하나의 층으로 묶었습니다.
 
 import numpy as np
 
+def cross_entropy_error(y, t):
+    if y.ndim == 1:
+        t = t.reshape(1, t.size)
+        y = y.reshape(1, y.size)
+       
+    batch_size = y.shape[0]
+    probs = y[np.arange(batch_size), t]
+    return np.mean(-np.log(np.maximum(probs, 1e-7))) #clip 필요 없는, 이미 1 이하라서
 
 class SoftmaxWithLoss:
     """
@@ -50,6 +58,20 @@ class SoftmaxWithLoss:
         검증: 모든 logits가 0이면 확률이 모두 1/10이므로 손실은 ln(10) = 2.3026 이 됩니다.
         """
         # TODO: 위 1~4 순서대로 구현하세요.
+        c = np.max(logits, axis = -1, keepdims=True)     # broadcasting
+        exp_adjusted = np.exp(logits - c)
+        # print(logits.shape)
+        # print(exp_adjusted.shape)
+
+        # softmax prob
+        self.y_prob = exp_adjusted / np.sum(exp_adjusted, axis = -1, keepdims=True)
+        self.y_true = y_true
+
+        batch_size = y_true.shape[0]
+        # print(f"softmax_prob shape : {self.y_prob.shape}")
+        # print(f"softmax y_true shape  : {self.y_true.shape}")
+        return cross_entropy_error(self.y_prob, self.y_true)
+    
         raise NotImplementedError("SoftmaxWithLoss.forward를 구현하세요.")
 
     def backward(self):
@@ -60,13 +82,22 @@ class SoftmaxWithLoss:
         Softmax와 Cross Entropy를 묶으면 gradient는 다음과 같이 단순해집니다.
 
             dx = (예측 확률 - 정답 one-hot) / batch_size
-
+            -> forward가 1/batchsize * sum (softmax -> CE) 라서
         구현 순서:
             1) self.y_prob를 복사합니다. (원본을 수정하면 안 됩니다)
             2) 각 샘플의 정답 클래스 위치에서 1을 뺍니다.
             3) batch_size로 나눕니다. forward에서 batch 평균을 냈으므로 여기서도 나눠야 합니다.
 
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
+
+        dx 전체 합 = (예측 확률 합 == 1) - (정답 one-hot 합 == 1) / batch_size(의미없는) => 그러니 0 (float 때문에 가까운)
         """
+        batch_size = self.y_true.shape[0]
+        prob = self.y_prob.copy()
+        prob[np.arange(batch_size), self.y_true] -= 1
+        return prob / batch_size
+
+
+
         # TODO: 위 1~3 순서대로 구현하세요.
         raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")

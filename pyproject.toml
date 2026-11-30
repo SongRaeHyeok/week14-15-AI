@@ -1,0 +1,19 @@
+[project]
+name = "mnist-lab-v2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cupy-cuda13x>=14.2.0",
+    "matplotlib>=3.9",
+    "numpy>=1.26",
+    "nvidia-cuda-runtime-cu12>=12.9.79",
+    "nvidia-cupynumeric>=25.11.0",
+    "pytest>=7.4",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]

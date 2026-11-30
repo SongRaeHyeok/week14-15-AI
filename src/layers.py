@@ -48,8 +48,14 @@ class Affine:
         예시 shape:
             x (4, 784) @ W (784, 128) -> (4, 128), 여기에 b (128,)가 각 행에 더해집니다.
         """
+        
         # TODO 1: backward에서 다시 써야 하므로 입력 x를 self.x에 저장하세요.
+        self.x = x
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
+
+        #  @는 matmul, dot과 2차원은 같지만, 3차원 이상은 동작 다름 - 가독성이 좋고 3차원 이상의 배치 연산(예: 트랜스포머의 어텐션 연산)에서도 직관적으로 동작하는 @ 연산자(또는 np.matmul) 사용이 공식 권장사항
+
+        return x @ self.W + self.b
         raise NotImplementedError("Affine.forward를 구현하세요.")
 
     def backward(self, dout):
@@ -68,9 +74,15 @@ class Affine:
             dW.shape == W.shape, db.shape == b.shape, dx.shape == x.shape
         """
         # TODO 1: self.dW를 계산하세요. forward에서 저장한 x와 dout을 사용합니다.
+        self.dW = np.transpose(self.x, axes=(1, 0)) @ dout
         # TODO 2: self.db를 계산하세요. bias는 batch의 모든 샘플에 더해졌으므로
         #         gradient는 batch 방향으로 합쳐야 합니다.
+
+        self.db = np.sum(dout, axis = 0)
+        
         # TODO 3: dx를 계산해 반환하세요.
+        dx = dout @ np.transpose(self.W, axes=(1, 0))
+        return dx
         raise NotImplementedError("Affine.backward를 구현하세요.")
 
 
