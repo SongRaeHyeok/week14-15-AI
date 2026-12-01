@@ -83,6 +83,8 @@ Loss는 Forward의 logits가 필요하고, Backward는 Forward/Loss에서 저장
 | 마지막 epoch loss | 0.0903 |
 | 관찰한 정확도 | 97.05% (test) |
 | 실행 시간 | 약 2.1초 |
+<img width="576" height="454" alt="image" src="https://github.com/user-attachments/assets/02928d66-3741-47f3-af6c-ff9252629d23" />
+
 
 학습 전 모델은 테스트 앞 10장을 `[3 2 2 3 2 2 2 2 1 0]`처럼 거의 찍기 수준(정확도 9.87%)으로 예측했는데, 학습 후에는 `[7 2 1 0 4 1 4 9 6 9]`로 정답 `[7 2 1 0 4 1 4 9 5 9]` 중 5를 6으로 본 하나만 틀렸다.
 
