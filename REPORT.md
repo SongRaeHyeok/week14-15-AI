@@ -83,16 +83,6 @@ Loss는 Forward의 logits가 필요하고, Backward는 Forward/Loss에서 저장
 
 학습 전 모델은 테스트 앞 10장을 `[3 2 2 3 2 2 2 2 1 0]`처럼 거의 찍기 수준(정확도 9.87%)으로 예측했는데, 학습 후에는 `[7 2 1 0 4 1 4 9 6 9]`로 정답 `[7 2 1 0 4 1 4 9 5 9]` 중 5를 6으로 본 하나만 틀렸다.
 
-**선택 심화: SGD vs Adam** (같은 초기값, optimizer만 변경)
-
-| | SGD (lr 0.1) | Adam (lr 0.001) |
-| --- | --- | --- |
-| 첫 → 마지막 epoch loss | 0.4561 → 0.0903 | 0.3510 → 0.0294 |
-| 관찰한 정확도 | 97.05% | 97.87% |
-| 실행 시간 | 약 2.1초 | 약 3.3초 |
-
-Adam은 gradient의 이동평균(m)과 제곱의 이동평균(v)으로 파라미터마다 이동 크기를 조절해서 loss가 더 빨리 줄었다. 대신 m, v를 따로 계산해서 시간은 약 1.6배 걸렸다. optimizer를 모델과 분리해 둔 구조라 `train()`에 넘기는 객체만 바꾸면 됐다.
-
 ## 5. 오류와 해결 과정
 
 | 증상 | 처음 세운 가설 | 확인한 최소 입력 | 실제 원인 | 수정 후 검증 |
@@ -107,10 +97,9 @@ Adam은 gradient의 이동평균(m)과 제곱의 이동평균(v)으로 파라미
 | 교재 | 3~5장 (softmax, 교차 엔트로피, 오차역전파 계층 구현), 6장 He 초기화 | Day1 forward 구현 | 단위 테스트, 손계산 |
 | AI (Claude) | 전체 호출 흐름, 용어(logits, gradient, dout, broadcasting 등) 설명 | Day1 구현 후 이해 안 되는 부분 질문 | 노트북 셀 출력으로 값 확인 |
 | AI (Claude) | Day2 backward, SGD, train 연결 코드 작성 | 과제 문서와 TODO 읽기 | 전체 테스트, gradient check, MNIST 실행 후 dW/db/dx 식을 연쇄 법칙으로 다시 유도 |
-| AI (Claude) | SGD vs Adam 비교 셀 추가, Adam 원리 설명 | optimizers.py의 Adam 코드 읽기 | 노트북에서 직접 실행해 loss 곡선 비교 |
 
 ## 7. 회고
 
 - 이제 코드와 shape으로 설명할 수 있는 개념: 네 단계 흐름, Affine forward/backward 식과 shape, ReLU mask, softmax max-shift와 초기 loss, SGD 제자리 갱신
-- 아직 설명하기 어려운 개념: softmax + cross entropy 미분이 (확률 - one-hot)으로 정리되는 과정, Adam의 bias 보정(bias1, bias2)이 필요한 이유
+- 아직 설명하기 어려운 개념: softmax + cross entropy 미분이 (확률 - one-hot)으로 정리되는 과정
 - 다시 구현한다면 먼저 확인할 것: 함수마다 작은 배열로 shape과 값을 확인한 뒤 넘어가기
