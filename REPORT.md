@@ -152,11 +152,11 @@ loss
 
 | 검증 | 실행 조건 | 결과 | 무엇을 확인했는가 |
 | --- | --- | --- | --- |
-| 작은 배열 단위 테스트 | 각 함수 | Day1 13 passed, Day2 26 passed, Day3 10 passed | 값과 shape |
-| 초기 loss | `ln(10)`과 비교 | 2.4359 (ln(10) = 2.3026) | 출력층 forward |
-| gradient check | 최대 상대 오차 | 0.00e+00 (허용 1e-06), 통과 | backward 수학적 일치 |
-| 학습 Smoke | 인공 데이터 | 1.650 -> 0.007, 모든 parameter 변화 True | 네 단계 연결과 parameter 변화 |
-| 전체 테스트 | `pytest tests/ -v` | 36 passed | 전체 불변조건 |
+| 작은 배열 단위 테스트 | 각 함수 |  | 값과 shape |
+| 초기 loss | `ln(10)`과 비교 |  | 출력층 forward |
+| gradient check | 최대 상대 오차 |  | backward 수학적 일치 |
+| 학습 Smoke | 인공 데이터 |  ->  | 네 단계 연결과 parameter 변화 |
+| 전체 테스트 | `pytest tests/ -v` |  | 전체 불변조건 |
 
 인공 데이터 정확도 검사는 학습 연결을 확인하는 테스트일 뿐 MNIST 성능 목표가 아닙니다.
 
@@ -198,20 +198,4 @@ loss
     logits와 확률의 차이. 
     ```
 - 아직 설명하기 어려운 개념:
-    ```text
-    Affine 단계의 back-propagation에서 dx, dw, db의 수학적 도출. shape 끼워 맞추기나, "한 변수가 여러 결과에 영향을 준다."는 추상적인 개념으로 이해함.
-    틀린 이해는 아니지만 수학 공식은 수학적 증명으로 이해하는 게 결과적으로 좋아 보임. 시간 부족 문제.
-
-    gradient가 (확률 - 정답 one-hot) / batch_size 인 이유.
-    각 logit을 조금 바꿨을 때 배치 평균 loss가 얼마나 변하는지 나타내는 값이라는 건 이해함.
-    교재에 따르면, Softmax + Cross-Entropy Loss를 함께 미분했을 때 구해지는 기울기다.
-    확률을 p, 정답을 y라고 할 때 기울기는 p - y가 된다. (교재 상)
-    이 이유를 명확히 설명할 수는 없을 것 같다.
-    ```
 - 다시 구현한다면 먼저 확인할 것:
-    ```text
-    어떤 layers를 택하고 있는지.
-    어떤 activation 함수와 어떤 loss함수를 택하고 있는지 파악.
-    데이터셋은 (학습 + 테스트) 어떤 형식으로 구성되어 있는지, 추론 결과는 어떤 값을 뱉는지.
-    Learning rate와 Epoch수가 기본적으로 어떻게 설정되어 있는지 등, 추론 함수들을 호출하는 순서를 확인할 것 같다.
-    ```

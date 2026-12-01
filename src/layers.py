@@ -81,6 +81,7 @@ class Affine:
         dx = dout @ self.W.T
 
         return dx
+        raise NotImplementedError("Affine.backward를 구현하세요.")
 
 
 class BatchNorm:
