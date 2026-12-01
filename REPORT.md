@@ -25,6 +25,9 @@ loss
 -> optimizer update
 ```
 
+<img width="2006" height="1092" alt="학습흐름_다이어그램_v1" src="https://github.com/user-attachments/assets/bf88d1f6-916f-4020-a985-83f9583c981e" />
+
+
 각 단계가 앞 단계에서 저장한 값을 쓰기 때문에 순서가 바뀌면 안 된다.
 Loss는 Forward의 logits가 필요하고, Backward는 Forward/Loss에서 저장한 `self.x`, `mask`, `y_prob`를 쓰고, Update는 Backward가 채운 `grads`가 있어야 한다.
 
